@@ -1,4 +1,6 @@
 # Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
+# Node 24 and Python 3.14 are fixed release lines here: image tags, labels and the CI smoke tests name them.
+# Move to a new line by hand, together with those.
 version: 2
 multi-ecosystem-groups:
   all-dependencies:
@@ -25,11 +27,20 @@ updates:
     patterns:
       - '*'
     multi-ecosystem-group: all-dependencies
+    ignore:
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: docker
     directory: /docker/l1-basic-dockerfile/python-app
     patterns:
       - '*'
     multi-ecosystem-group: all-dependencies
+    ignore:
+      - dependency-name: python
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
   - package-ecosystem: docker
     directory: /docker/l2-multi-stage-builds/go-scratch
     patterns:
@@ -40,11 +51,20 @@ updates:
     patterns:
       - '*'
     multi-ecosystem-group: all-dependencies
+    ignore:
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: docker
     directory: /docker/l2-multi-stage-builds/python-app
     patterns:
       - '*'
     multi-ecosystem-group: all-dependencies
+    ignore:
+      - dependency-name: python
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
   - package-ecosystem: docker
     directory: /docker/l3-buildkit-advanced/go-multiarch
     patterns:
@@ -55,21 +75,39 @@ updates:
     patterns:
       - '*'
     multi-ecosystem-group: all-dependencies
+    ignore:
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: docker
     directory: /docker/l3-buildkit-advanced/python-pip-cache
     patterns:
       - '*'
     multi-ecosystem-group: all-dependencies
+    ignore:
+      - dependency-name: python
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
   - package-ecosystem: docker
     directory: /docker/l4-custom-base-images/base-node
     patterns:
       - '*'
     multi-ecosystem-group: all-dependencies
+    ignore:
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: docker
     directory: /docker/l4-custom-base-images/base-python
     patterns:
       - '*'
     multi-ecosystem-group: all-dependencies
+    ignore:
+      - dependency-name: python
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
   - package-ecosystem: docker
     directory: /docker/l4-custom-base-images/derived-node-app
     patterns:
@@ -80,6 +118,10 @@ updates:
     patterns:
       - '*'
     multi-ecosystem-group: all-dependencies
+    ignore:
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: docker-compose
     directory: /docker/l5-compose-advanced
     patterns:
